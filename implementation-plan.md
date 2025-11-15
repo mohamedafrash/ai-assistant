@@ -8,12 +8,12 @@
   - [x] Add JWT auth middleware
   - [x] Create `User` model with hashed passwords
 
-- [ ] Phase 2 – Frontend auth & app shell
-  - [ ] Create `/auth/login` and `/auth/signup` pages
-  - [ ] Implement authentication forms and validation
-  - [ ] Integrate with backend auth API
-  - [ ] Store auth state (JWT/cookies) and protect app routes
-  - [ ] Create main `/app` layout (nav, sidebar, content area)
+- [x] Phase 2 – Frontend auth & app shell
+  - [x] Create `/auth/login` and `/auth/signup` pages
+  - [x] Implement authentication forms and validation
+  - [x] Integrate with backend auth API
+  - [x] Store auth state (JWT/cookies) and protect app routes
+  - [x] Create main `/app` layout (nav, sidebar, content area)
 
 - [ ] Phase 3 – AI chat & formula workspace
   - [ ] Implement `POST /api/chat` endpoint using OpenAI API
