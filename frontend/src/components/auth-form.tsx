@@ -35,7 +35,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 await login({ email, password });
             }
 
-            router.push("/dashboard");
+            router.push("/chat");
         } catch (err) {
             const message =
                 typeof err === "object" && err && "message" in err

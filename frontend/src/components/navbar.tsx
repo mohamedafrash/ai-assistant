@@ -1,13 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { getToken, clearToken } from "@/lib/auth";
 
 export function Navbar() {
     const router = useRouter();
+    const pathname = usePathname();
     const [hasToken, setHasToken] = React.useState(false);
 
     React.useEffect(() => {
@@ -37,16 +39,25 @@ export function Navbar() {
                     AI Assistant
                 </span>
                 <div className="flex items-center gap-4">
-                    <nav className="hidden gap-4 text-xs font-medium text-zinc-600 md:flex dark:text-zinc-400">
-                        <span className="cursor-pointer transition-soft hover:text-foreground/80 hover:-translate-y-px">
+                    <nav className="hidden gap-4 text-xs font-medium md:flex">
+                        <Link
+                            href="/chat"
+                            className={`cursor-pointer transition-soft hover:text-foreground/80 hover:-translate-y-px ${pathname === "/chat" ? "text-foreground" : "text-zinc-600 dark:text-zinc-400"}`}
+                        >
                             Chat
-                        </span>
-                        <span className="cursor-pointer transition-soft hover:text-foreground/80 hover:-translate-y-px">
+                        </Link>
+                        <Link
+                            href="/workspace"
+                            className={`cursor-pointer transition-soft hover:text-foreground/80 hover:-translate-y-px ${pathname === "/workspace" ? "text-foreground" : "text-zinc-600 dark:text-zinc-400"}`}
+                        >
                             Workspace
-                        </span>
-                        <span className="cursor-pointer transition-soft hover:text-foreground/80 hover:-translate-y-px">
+                        </Link>
+                        <Link
+                            href="/dashboard"
+                            className={`cursor-pointer transition-soft hover:text-foreground/80 hover:-translate-y-px ${pathname === "/dashboard" ? "text-foreground" : "text-zinc-600 dark:text-zinc-400"}`}
+                        >
                             Dashboard
-                        </span>
+                        </Link>
                     </nav>
                     {hasToken ? (
                         <Button

@@ -6,6 +6,8 @@ import morgan from "morgan";
 
 import connectDB from "./config/db";
 import authRoutes from "./routes/auth";
+import chatRoutes from "./routes/chat";
+import formulasRoutes from "./routes/formulas";
 
 const app = express();
 
@@ -31,6 +33,8 @@ app.get("/health", (req: Request, res: Response) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/chat", chatRoutes);
+app.use("/api/formulas", formulasRoutes);
 
 app.use(
     (err: unknown, _req: Request, res: Response, _next: NextFunction) => {

@@ -15,12 +15,12 @@
   - [x] Store auth state (JWT/cookies) and protect app routes
   - [x] Create main `/app` layout (nav, sidebar, content area)
 
-- [ ] Phase 3 – AI chat & formula workspace
-  - [ ] Implement `POST /api/chat` endpoint using OpenAI API
-  - [ ] Implement `POST /api/formulas/evaluate` endpoint
-  - [ ] Build dual-panel chat UI (messages + context panel)
-  - [ ] Build formula calculation workspace (formula editor, results view)
-  - [ ] Persist conversations, formulas, and results in MongoDB
+- [x] Phase 3 – AI chat & formula workspace
+  - [x] Implement `POST /api/chat` endpoint using OpenAI API
+  - [x] Implement `POST /api/formulas/evaluate` endpoint
+  - [x] Build dual-panel chat UI (messages + context panel)
+  - [x] Build formula calculation workspace (formula editor, results view)
+  - [x] Persist conversations, formulas, and results in MongoDB
 
 - [ ] Phase 4 – Variable dashboard & exports
   - [ ] Implement variable-related APIs (list, detail, stats)
