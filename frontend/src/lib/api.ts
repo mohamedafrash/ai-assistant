@@ -1,6 +1,10 @@
 const API_BASE_URL =
     process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000";
 
+export function getApiBaseUrl(): string {
+    return API_BASE_URL;
+}
+
 const TOKEN_KEY = "ai-assistant-token";
 
 function getStoredToken(): string | null {

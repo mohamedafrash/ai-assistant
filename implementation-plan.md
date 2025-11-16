@@ -22,11 +22,11 @@
   - [x] Build formula calculation workspace (formula editor, results view)
   - [x] Persist conversations, formulas, and results in MongoDB
 
-- [ ] Phase 4 – Variable dashboard & exports
-  - [ ] Implement variable-related APIs (list, detail, stats)
-  - [ ] Build variable analysis dashboard UI
-  - [ ] Implement export endpoints for Excel and PDF
-  - [ ] Integrate export actions in UI (download links/buttons)
+- [x] Phase 4 – Variable dashboard & exports
+  - [x] Implement variable-related APIs (list, detail, stats)
+  - [x] Build variable analysis dashboard UI
+  - [x] Implement export endpoints for Excel and PDF
+  - [x] Integrate export actions in UI (download links/buttons)
 
 - [ ] Phase 5 – Polish, testing & deployment
   - [ ] Add basic backend tests (auth, chat, formulas, exports)
