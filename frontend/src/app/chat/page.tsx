@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 import { getToken } from "@/lib/auth";
 import type { ChatMessage, ConversationSummary } from "@/lib/chat";
 import { listConversations, loadConversation, sendChatMessage } from "@/lib/chat";
@@ -47,6 +48,11 @@ export default function ChatPage() {
             setConversations(data);
         } catch (error) {
             console.error(error);
+            const message =
+                typeof error === "object" && error && "message" in error
+                    ? (error as { message?: string }).message ?? "Something went wrong"
+                    : "Something went wrong";
+            toast.error(message);
         } finally {
             setConversationsLoading(false);
         }
@@ -66,6 +72,7 @@ export default function ChatPage() {
                 typeof error === "object" && error && "message" in error
                     ? (error as { message?: string }).message ?? "Something went wrong"
                     : "Something went wrong";
+            toast.error(message);
             setChatError(message);
         } finally {
             setChatLoading(false);
@@ -102,6 +109,7 @@ export default function ChatPage() {
                 typeof error === "object" && error && "message" in error
                     ? (error as { message?: string }).message ?? "Something went wrong"
                     : "Something went wrong";
+            toast.error(message);
             setChatError(message);
         } finally {
             setChatLoading(false);

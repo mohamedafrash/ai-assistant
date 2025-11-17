@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 import { login, signup } from "@/lib/auth";
 
 interface AuthFormProps {
@@ -31,8 +32,10 @@ export function AuthForm({ mode }: AuthFormProps) {
         try {
             if (isSignup) {
                 await signup({ email, password, name: name || undefined });
+                toast.success("Account created");
             } else {
                 await login({ email, password });
+                toast.success("Signed in");
             }
 
             router.push("/chat");
@@ -42,6 +45,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                     ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
                     (err as any).message
                     : "Something went wrong";
+            toast.error(message);
             setError(message);
         } finally {
             setLoading(false);

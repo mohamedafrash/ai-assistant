@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 import { getToken } from "@/lib/auth";
 import { evaluateFormula } from "@/lib/formulas";
 
@@ -48,6 +49,7 @@ export default function WorkspacePage() {
                 variables = JSON.parse(variablesText) as Record<string, unknown>;
             } catch {
                 setFormulaError("Variables must be valid JSON");
+                toast.error("Variables must be valid JSON");
                 setFormulaLoading(false);
                 return;
             }
@@ -62,11 +64,13 @@ export default function WorkspacePage() {
             });
 
             setFormulaResult(response.result);
+            toast.success("Formula evaluated");
         } catch (error) {
             const message =
                 typeof error === "object" && error && "message" in error
                     ? (error as { message?: string }).message ?? "Something went wrong"
                     : "Something went wrong";
+            toast.error(message);
             setFormulaError(message);
         } finally {
             setFormulaLoading(false);

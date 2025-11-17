@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 import { getToken } from "@/lib/auth";
 import {
     getVariableDetail,
@@ -70,6 +71,7 @@ export default function DashboardPage() {
                 typeof error === "object" && error && "message" in error
                     ? (error as { message?: string }).message ?? "Something went wrong"
                     : "Something went wrong";
+            toast.error(message);
             setVariablesError(message);
         } finally {
             setVariablesLoading(false);
@@ -101,6 +103,7 @@ export default function DashboardPage() {
 
             if (!response.ok) {
                 const message = `Failed to export (${response.status})`;
+                toast.error(message);
                 setExportError(message);
                 return;
             }
@@ -114,11 +117,13 @@ export default function DashboardPage() {
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(downloadUrl);
+            toast.success("Export started");
         } catch (error) {
             const message =
                 typeof error === "object" && error && "message" in error
                     ? (error as { message?: string }).message ?? "Something went wrong"
                     : "Something went wrong";
+            toast.error(message);
             setExportError(message);
         } finally {
             setExporting(null);
@@ -138,6 +143,7 @@ export default function DashboardPage() {
                 typeof error === "object" && error && "message" in error
                     ? (error as { message?: string }).message ?? "Something went wrong"
                     : "Something went wrong";
+            toast.error(message);
             setDetailError(message);
             setSelectedVariable(null);
         } finally {
